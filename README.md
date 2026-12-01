@@ -33,18 +33,11 @@ These are deterministic results from the three included layouts. In the detour, 
 3. A forward beam senses up to 0.80 m. Python projects the measured range into the map using the estimated pose. A new occupied cell on the route causes a stop and a new call to A*.
 4. Within 0.04 m of the final center, the controller declares arrival. An empty path produces an `unreachable` status and a zero command.
 
-Read the design decisions and the acceptance criteria in [DESIGN.md](DESIGN.md). The source walkthrough, equations, interview questions, and resume wording are in the [handover](docs/HANDOVER.md).
+Read the design decisions and the acceptance criteria in [DESIGN.md](DESIGN.md). For the wheel odometry equations and a step-by-step explanation of the detour, see the [navigation walkthrough](docs/HANDOVER.md).
 
 ## Run the tests
 
-This delivered workspace includes a local ROS 2 Lyrical and GoogleTest runtime for the host's system Python. From a Bash shell in the project directory, run
-
-```bash
-source build/local-env.bash
-make test ros-test PYTHON=/usr/bin/python3
-```
-
-For a fresh source checkout, `make test` requires the GoogleTest development libraries and `pkg-config` (Ubuntu packages `libgtest-dev` and `pkg-config`). For `make ros-test`, source a ROS 2 installation with `rclpy`, `std_msgs`, `geometry_msgs`, and `nav_msgs`. The binary dependencies under `build/` are local to the delivered workspace and can be regenerated from distribution packages. The source archive contains the project and documentation.
+Install the GoogleTest development libraries and pkg-config (Ubuntu packages `libgtest-dev` and `pkg-config`), then run `make test` for the planner and simulator tests. To run the topic integration test, source a ROS 2 environment with `rclpy`, `std_msgs`, `geometry_msgs`, and `nav_msgs`, then run `make ros-test`.
 
 | Suite | Verified cases |
 | --- | --- |
@@ -67,7 +60,7 @@ colcon test-result --verbose
 ros2 run aisle_rover rover_node --ros-args -p scenario:=detour
 ```
 
-The node advances 0.1 simulated seconds per 0.01-second timer tick. Its message timestamps use the ROS node clock. At mission end it stops the timer and holds the final map, path, and status for late subscribers. Press Ctrl+C to exit. In the supplied workspace you can also start the same node with `/usr/bin/python3 -m aisle_rover.ros_node` after sourcing `build/local-env.bash`.
+The node advances 0.1 simulated seconds per 0.01-second timer tick. Its message timestamps use the ROS node clock. At mission end it stops the timer and holds the final map, path, and status for late subscribers. Press Ctrl+C to exit.
 
 | Topic | ROS 2 type | What to inspect |
 | --- | --- | --- |
@@ -79,4 +72,4 @@ The node advances 0.1 simulated seconds per 0.01-second timer tick. Its message 
 
 To read the final status from another sourced ROS terminal, use `ros2 topic echo /rover/status --qos-durability transient_local --once`. The map and path also retain their latest messages. Velocity and odometry are streams to watch while the rover is moving.
 
-The simulator starts at a known pose on a known shelf map and uses ideal encoders and range readings. Its results demonstrate 2D mobile-robot software in simulation. Physical hardware, legged locomotion, and SLAM would require separate evidence.
+The simulator assumes a known initial pose, a supplied shelf map, ideal wheel encoders and noise-free range readings.

@@ -1,4 +1,4 @@
-# Project handover
+# Navigation walkthrough
 
 ## A five-minute walkthrough
 
@@ -14,7 +14,7 @@
 - **Wheel odometry.** Let `L` and `R` be the distances traveled by the left and right wheels in a tick, with track width `b = 0.36 m`. Forward travel is `(R + L) / 2` and heading change is `(R - L) / b`. Equal wheel distances drive straight. Equal and opposite distances turn the robot in place.
 - **Range to grid.** From pose `(x, y, θ)` and measured range `r`, the hit point is `(x + r cos θ, y + r sin θ)`. Taking the floor of each coordinate gives the occupied cell on this one-meter grid.
 
-## Questions an interviewer may ask
+## Design decisions
 
 **Why does the rover return toward the start?** The shelves seal off the upper aisle everywhere except its ends. At detection the rover has already passed the left opening. Reaching the goal requires backtracking to that opening.
 
@@ -26,24 +26,7 @@
 
 **What would change on hardware?** Wheel slip and range errors would affect the estimated pose and hit cell. Braking distance, timestamps, sensor placement, and footprint clearance would need measurement. A first field test would use a marked aisle and compare measured stopping distance and final pose against ground truth. The current tests use ideal sensors and instantaneous velocity changes.
 
-## Explain it in 30 seconds
-
-“The rover starts with a shelf map and uses A* to plan a route. Python drives a simulated differential-drive base from waypoint to waypoint and tracks its position from the wheels. When a forward range reading reveals an unexpected box, the rover stops, marks that cell occupied, and asks A* for a new path. In the demo it reaches the shelf through the upper aisle. When I remove that aisle, it reports the goal is unreachable and stays stopped.”
-
-## Application form
-
-**Project title** — Aisle Rover | Warehouse Robot Navigation Simulator
-
-**Technologies** — C++17, Python, ROS 2, Linux, GoogleTest, CMake/colcon
-
-**Resume bullets**
-
-- Built a 2D warehouse rover simulator with C++17 A* path planning, Python differential-drive control and wheel odometry, and ROS 2 navigation topics.
-- Verified obstacle detection, replanning, and stopping behavior across three simulated layouts with 16 automated tests. The detour run reached the goal after one replan with 3.43 cm of final position error.
-
-**One-line form entry** — Built a C++17/Python warehouse rover simulator that detects an unmapped obstacle, replans with A*, and publishes its path and wheel odometry through ROS 2.
-
-## Reproduce the evidence
+## Reproduce a run
 
 Run the three demos with `--json` for the recorded distances and final commands. Rebuild the planner with `make` after editing C++. The test commands and expected cases are in the [README](../README.md). To regenerate the figure after changing a layout, use a Python environment with Matplotlib and run `python -m scripts.plot_route` from the project root.
 

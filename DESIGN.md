@@ -1,8 +1,8 @@
 # Aisle Rover design
 
-## 1. Project choice
+## 1. Navigation problem
 
-The Addverb Robotics Engineer JD calls for modern C++, Python, Linux, ROS, tests, and the mathematical modeling, planning, and control of mobile robots. A rover sent to one warehouse shelf demonstrates those skills in a problem small enough to sketch. Its starting pose and shelf map are given. An unlisted box makes replanning necessary. The robot is a simulated two-wheel base.
+The rover starts at a known pose and must reach a shelf using a floor plan that may be out of date. When its forward sensor detects a box on the planned route, it must update the map and either find a detour or stop. A simulated two-wheel base makes each case repeatable.
 
 ## 2. Scope and acceptance criteria
 
